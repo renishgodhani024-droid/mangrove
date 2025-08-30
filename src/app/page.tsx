@@ -1,21 +1,17 @@
-import { CommunityDashboard } from '@/components/dashboard/CommunityDashboard';
-import { Header } from '@/components/dashboard/Header';
-import { incidents as allIncidents } from '@/data/incidents';
-import { users as allUsers } from '@/data/users';
+import { LoginForm } from '@/components/auth/LoginForm';
+import { MangroveIcon } from '@/components/icons/MangroveIcon';
 
-export default function Home() {
-  // Calculate points for each user
-  const usersWithPoints = allUsers.map(user => {
-    const points = allIncidents.filter(incident => incident.reporter === user.name).length * 10;
-    return { ...user, points };
-  }).sort((a, b) => b.points - a.points);
-
+export default function LoginPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="flex-1">
-        <CommunityDashboard incidents={allIncidents} users={usersWithPoints} />
-      </main>
+    <div className="flex flex-col min-h-screen bg-background items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="flex flex-col items-center mb-8">
+            <MangroveIcon className="h-12 w-12 text-primary" />
+            <h1 className="text-3xl font-bold text-foreground mt-4">Mangrove Sentinel</h1>
+            <p className="text-muted-foreground">Sign in to access the community dashboard.</p>
+        </div>
+        <LoginForm />
+      </div>
     </div>
   );
 }
