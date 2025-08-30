@@ -15,3 +15,10 @@ export type Incident = {
   reporter: string;
   timestamp: Date;
 };
+
+export type User = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  points: number;
+};
